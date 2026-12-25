@@ -1,0 +1,95 @@
+.followup-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, 100%);
+  background: #fff;
+  border-left: 1px solid #e4dcf8;
+  box-shadow: -10px 0 30px rgba(39, 24, 72, 0.12);
+  font-family: inherit;
+}
+
+.followup-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eee9f5;
+}
+
+.followup-header strong { font-size: 15px; color: #1f1a2e; }
+.followup-header p { margin: 4px 0 0; font-size: 12px; color: #756e86; }
+
+.followup-header button {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.followup-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 18px 20px;
+}
+
+.followup-chip {
+  align-self: flex-start;
+  padding: 9px 13px;
+  border: 1px solid #ddd5ee;
+  border-radius: 999px;
+  background: #f7f3ff;
+  color: #5734ad;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.followup-msg {
+  max-width: 90%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.followup-user { align-self: flex-end; background: #6d47c9; color: #fff; }
+.followup-ai { align-self: flex-start; background: #f4f2f9; color: #2f2940; }
+.followup-error { align-self: flex-start; background: #fff1f1; color: #a83232; }
+
+.followup-form {
+  display: flex;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid #eee9f5;
+}
+
+.followup-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #ddd5ee;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+
+.followup-form button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #6d47c9;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.followup-form button:disabled { opacity: 0.5; cursor: not-allowed; }
