@@ -1,0 +1,16 @@
+
+fastapi
+uvicorn[standard]
+pymongo
+pwdlib[argon2]
+PyJWT
+pydantic[email]
+python-dotenv
+openai
+requests
+reportlab
+numpy
+faiss-cpu
+sentence-transformers
+torch
+transformers

@@ -1,0 +1,17 @@
+# Environment
+.env
+venv/
+.venv/
+myenv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local model and reports
+t5_model.py
+report.pdf
+
+# IDE
+.vscode/
