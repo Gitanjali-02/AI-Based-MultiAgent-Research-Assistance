@@ -1,0 +1,385 @@
+
+.history-page {
+  width: 100%;
+  animation: historyAppear 0.35s ease;
+}
+
+@keyframes historyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.history-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.history-eyebrow {
+  color: #805bc9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.history-page-header h1 {
+  margin: 10px 0 7px;
+  color: #241b3a;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.history-page-header p {
+  margin: 0;
+  color: #898197;
+  font-size: 14px;
+}
+
+.history-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8057d5, #6842ba);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.history-new-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px #8057d544;
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.history-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 21px;
+  background: white;
+  border: 1px solid #eeeaf5;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #33235b08;
+}
+
+.history-stat-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.purple-icon {
+  color: #7650cf;
+  background: #f0eaff;
+}
+
+.green-icon {
+  color: #269b61;
+  background: #e8f8ef;
+}
+
+.orange-icon {
+  color: #e99a39;
+  background: #fff3e5;
+}
+
+.history-stat-card span {
+  display: block;
+  margin-bottom: 5px;
+  color: #898197;
+  font-size: 12px;
+}
+
+.history-stat-card strong {
+  color: #251c3c;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.history-content {
+  padding: 25px;
+  background: white;
+  border: 1px solid #eeeaf5;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px #33235b08;
+}
+
+.history-content-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.history-content-heading h2 {
+  margin: 0 0 6px;
+  color: #261d3d;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.history-content-heading p {
+  margin: 0;
+  color: #938ba3;
+  font-size: 13px;
+}
+
+.history-total {
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: #f3efff;
+  color: #7650cf;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.history-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 440px;
+  padding: 0 15px;
+  border: 1px solid #eae6f2;
+  border-radius: 11px;
+  background: #faf9fd;
+}
+
+.history-search-box > span {
+  color: #8a78b7;
+  font-size: 24px;
+}
+
+.history-search-box input {
+  width: 100%;
+  padding: 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #302748;
+  font-size: 13px;
+}
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 19px 0;
+  border-bottom: 1px solid #f0edf5;
+}
+
+.history-filter {
+  padding: 9px 15px;
+  border: 1px solid #ece8f3;
+  border-radius: 9px;
+  background: white;
+  color: #777087;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.history-filter:hover {
+  border-color: #b9a5e8;
+  color: #704ac5;
+}
+
+.history-filter.active {
+  border-color: #7650cf;
+  background: #7650cf;
+  color: white;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px 5px;
+  border-bottom: 1px solid #f1eef6;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #f1ecff;
+  color: #7955ce;
+  font-size: 19px;
+}
+
+.history-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item-details h3 {
+  margin: 0 0 7px;
+  color: #2c2343;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.history-item-details p {
+  margin: 0;
+  color: #9991a8;
+  font-size: 11px;
+}
+
+.history-status {
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #f3efff;
+  color: #7650cf;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.history-status.status-done {
+  background: #e8f8ef;
+  color: #269b61;
+}
+
+.history-status.status-searching,
+.history-status.status-queued {
+  background: #fff3e5;
+  color: #d58a2d;
+}
+
+.history-status.status-queued {
+  background: #f1eff5;
+  color: #777087;
+}
+
+.history-open-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e8e0f7;
+  border-radius: 9px;
+  background: #f8f5ff;
+  color: #704ac5;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.history-open-button:hover {
+  border-color: #7650cf;
+  background: #7650cf;
+  color: white;
+}
+
+.history-empty {
+  padding: 55px 15px;
+  text-align: center;
+}
+
+.history-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  border-radius: 18px;
+  background: #f1ecff;
+  color: #7955ce;
+  font-size: 25px;
+}
+
+.history-empty h3 {
+  margin: 0 0 8px;
+  color: #2c2343;
+  font-size: 17px;
+}
+
+.history-empty p {
+  margin: 0 0 18px;
+  color: #928aa1;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .history-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .history-item {
+    flex-wrap: wrap;
+  }
+
+  .history-item-details {
+    flex-basis: calc(100% - 65px);
+  }
+}
+
+@media (max-width: 600px) {
+  .history-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .history-page-header h1 {
+    font-size: 25px;
+  }
+
+  .history-content {
+    padding: 16px;
+  }
+
+  .history-content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .history-item {
+    gap: 10px;
+  }
+
+  .history-open-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
