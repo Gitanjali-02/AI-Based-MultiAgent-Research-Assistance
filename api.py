@@ -39,6 +39,7 @@ MONGO_URI = (
 JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_ALGORITHM = "HS256"
 TOKEN_EXPIRE_HOURS = 24
+DAILY_RESEARCH_LIMIT = 5
 
 DB_NAME = os.getenv("MONGODB_DB_NAME", "SmartResearchAI")
 
@@ -579,6 +580,26 @@ def start_research(
 
     now = datetime.now(timezone.utc)
 
+    # Daily limit (admin sathi nahi)
+    if current_user.get("role") != "admin":
+        today = now.date().isoformat()
+        users_collection.update_one(
+            {"_id": current_user["_id"], "usage.date": {"$ne": today}},
+            {"$set": {"usage": {"date": today, "count": 0}}}
+        )
+        allowed = users_collection.update_one(
+            {
+                "_id": current_user["_id"],
+                "usage.count": {"$lt": DAILY_RESEARCH_LIMIT}
+            },
+            {"$inc": {"usage.count": 1}}
+        )
+        if allowed.modified_count == 0:
+            raise HTTPException(
+                status_code=429,
+                detail=f"Daily limit of {DAILY_RESEARCH_LIMIT} researches reached"
+            )
+
     research = {
         "user_id": str(current_user["_id"]),
         "topic": topic,
@@ -811,8 +832,7 @@ def admin_stats(admin=Depends(get_current_admin)):
         "total_users": users_collection.count_documents({}),
 
         "active_users": users_collection.count_documents({
-            "is_active": {"$ne": False},
-            "role": {"$ne": "admin"}
+            "is_active": {"$ne": False}
         }),
 
         "inactive_users": users_collection.count_documents({
@@ -1053,4 +1073,60 @@ def admin_get_research_details(
         },
         "report": report,
         "error": research.get("error")
+    }
+
+
+# ---------------- ADMIN DELETE RESEARCH ----------------
+
+def remove_report_pdf(research):
+
+    pdf_path = (research.get("report") or {}).get("pdfPath")
+
+    if pdf_path and os.path.isfile(pdf_path):
+        try:
+            os.remove(pdf_path)
+        except OSError:
+            pass
+
+
+@app.delete("/api/admin/research/{research_id}")
+def admin_delete_research(
+    research_id: str,
+    admin=Depends(get_current_admin)
+):
+
+    research = researches_collection.find_one(
+        {"_id": get_research_object_id(research_id)}
+    )
+
+    if not research:
+        raise HTTPException(status_code=404, detail="Research not found")
+
+    if research.get("status") in ["queued", "running"]:
+        raise HTTPException(status_code=409, detail="Research is still running")
+
+    researches_collection.delete_one({"_id": research["_id"]})
+    remove_report_pdf(research)
+
+    return {"status": "success", "message": "Research deleted"}
+
+
+# ---------------- CLEAR MY RESEARCH HISTORY ----------------
+
+@app.delete("/api/research-history")
+def clear_research_history(current_user=Depends(get_current_user)):
+
+    query = {
+        "user_id": str(current_user["_id"]),
+        "status": {"$nin": ["queued", "running"]}
+    }
+
+    for item in researches_collection.find(query):
+        remove_report_pdf(item)
+
+    result = researches_collection.delete_many(query)
+
+    return {
+        "status": "success",
+        "message": f"{result.deleted_count} research reports deleted"
     }
