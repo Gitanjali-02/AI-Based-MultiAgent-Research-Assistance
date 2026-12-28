@@ -3,9 +3,14 @@ import React, { useState } from "react";
 import "./Login.css";
 
 const API_URL = "http://127.0.0.1:8000";
-
-function Login({ onLogin, onForgotPassword }) {
-  const [isRegister, setIsRegister] = useState(false);
+function Login({
+  onLogin,
+  onForgotPassword,
+  initialMode = "login"
+}) {
+  const [isRegister, setIsRegister] = useState(
+    initialMode === "register"
+  );
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
